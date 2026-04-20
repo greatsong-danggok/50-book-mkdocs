@@ -1,0 +1,2623 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="오류 메시지와 막히는 순간을 신호로 읽는 법을 배우며, 파이썬을 '생각하는 도구'로 익히는 입문자용 자기주도 학습서입니다.">
+      
+      
+        <meta name="author" content="교사송석리 (EduFlow)">
+      
+      
+      
+        <link rel="prev" href="../chapter21/">
+      
+      
+        <link rel="next" href="../chapter23/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>`if`로 조건을 나누어요 - 파이썬 오류 극복 50 — 오류가 무섭지 않아지는 친절한 입문서</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#if" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href=".." title="파이썬 오류 극복 50 — 오류가 무섭지 않아지는 친절한 입문서" class="md-header__button md-logo" aria-label="파이썬 오류 극복 50 — 오류가 무섭지 않아지는 친절한 입문서" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            파이썬 오류 극복 50 — 오류가 무섭지 않아지는 친절한 입문서
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              `if`로 조건을 나누어요
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="green"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="green"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="공유" aria-label="공유" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 1 - 🚀 시작하기 전에 — 오류와 친해지기
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter04/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 2 - 🔤 언어로서의 파이썬 — 규칙의 이유 알기
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter12/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 3 - 📦 핵심 개념 — 변수와 함수의 정체
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter17/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 4 - ✍️ 문법 규칙 — 모양이 중요해요
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 5 - 🔀 흐름 제어 — 컴퓨터에게 판단과 반복 시키기
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter28/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 6 - 🌱 마무리 — 오류를 이겨낸 당신에게
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="파이썬 오류 극복 50 — 오류가 무섭지 않아지는 친절한 입문서" class="md-nav__button md-logo" aria-label="파이썬 오류 극복 50 — 오류가 무섭지 않아지는 친절한 입문서" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    파이썬 오류 극복 50 — 오류가 무섭지 않아지는 친절한 입문서
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 - 🚀 시작하기 전에 — 오류와 친해지기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 - 🚀 시작하기 전에 — 오류와 친해지기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    우리가 파이썬을 배우는 진짜 이유
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    오류 메시지는 적이 아니라 친구예요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    파이썬을 실행할 준비 — 첫 실행과 첫 오류
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 - 🔤 언어로서의 파이썬 — 규칙의 이유 알기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 - 🔤 언어로서의 파이썬 — 규칙의 이유 알기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    대문자와 소문자는 다른 글자예요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    한글 변수 이름, 써도 될까요?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    `a.b`는 'a에 속한 b'라는 뜻이에요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    `=`은 '담는다'는 뜻이에요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    `==`과 `=`은 완전히 다른 기호예요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    따옴표로 감싸면 '문자', 아니면 '이름'이에요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    `True`와 `False`는 특별한 값이에요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎉 1단계 클리어! 언어 규칙 총정리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 - 📦 핵심 개념 — 변수와 함수의 정체
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 - 📦 핵심 개념 — 변수와 함수의 정체
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    변수는 값에 붙이는 '이름표'예요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    먼저 만들고, 그다음 써야 해요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    함수는 '이름 붙은 도구'예요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    `print`와 `print()`는 다른 뜻이에요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎉 2단계 클리어! 변수와 함수 통합 실습
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4 - ✍️ 문법 규칙 — 모양이 중요해요
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 4 - ✍️ 문법 규칙 — 모양이 중요해요
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    들여쓰기는 장식이 아니라 규칙이에요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    콜론 `:`은 '여기부터 시작해요' 신호예요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    괄호는 반드시 짝이 있어야 해요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    따옴표도 반드시 짝이 있어야 해요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎉 3단계 클리어! 오류 메시지 읽기 총정리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5 - 🔀 흐름 제어 — 컴퓨터에게 판단과 반복 시키기
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 5 - 🔀 흐름 제어 — 컴퓨터에게 판단과 반복 시키기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    `if`로 조건을 나누어요
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    `if`로 조건을 나누어요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 이 장을 시작하기 전에
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 장의 학습 목표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔑 미리 확인해요
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념 (하나씩 차근차근)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념 (하나씩 차근차근)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념: if는 '만약 ~라면'
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        if문의 네 가지 약속
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#true-false" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        조건식의 정체: True 아니면 False
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔧 직접 해봐요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔧 직접 해봐요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실습 1: 점수 판정 프로그램
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실습 2: 내가 만드는 작은 판정기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❓ 자주 묻는 질문 &amp; 막혔을 때
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 이 장에서 배운 것 정리
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤔 스스로 점검해봐요
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 다음 장 미리보기
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    `if / elif / else`는 한 가족이에요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    `for`와 `range`로 반복해요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    리스트는 0번부터 시작해요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    리스트와 반복문을 함께 써봐요
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎉 4단계 클리어! 흐름 제어 종합 실습
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6 - 🌱 마무리 — 오류를 이겨낸 당신에게
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 6 - 🌱 마무리 — 오류를 이겨낸 당신에게
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    자주 만나는 오류 메시지 총정리 사전
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    혼자서도 해결하는 사람이 되는 법
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    다음 단계로 나아가기 — 학습 로드맵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 이 장을 시작하기 전에
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 장의 학습 목표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔑 미리 확인해요
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념 (하나씩 차근차근)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념 (하나씩 차근차근)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념: if는 '만약 ~라면'
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        if문의 네 가지 약속
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#true-false" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        조건식의 정체: True 아니면 False
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔧 직접 해봐요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔧 직접 해봐요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실습 1: 점수 판정 프로그램
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실습 2: 내가 만드는 작은 판정기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❓ 자주 묻는 질문 &amp; 막혔을 때
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 이 장에서 배운 것 정리
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤔 스스로 점검해봐요
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 다음 장 미리보기
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="네비게이션" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Part 5 - 🔀 흐름 제어 — 컴퓨터에게 판단과 반복 시키기
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="if"><code>if</code>로 조건을 나누어요<a class="headerlink" href="#if" title="Permanent link">&para;</a></h1>
+<p><strong>Part 5</strong>: 🔀 흐름 제어 — 컴퓨터에게 판단과 반복 시키기</p>
+<hr />
+<h2 id="_1">🚀 이 장을 시작하기 전에<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>스마트폰은 배터리가 20% 아래로 떨어지면 "저전력 모드로 전환할까요?"라고 물어봐요. 게임에서는 HP가 0이 되면 "GAME OVER"가 뜨고요. 이 모든 게 <strong>"만약 ~라면 ~해라"</strong> 라는 판단이에요.</p>
+<p>지금까지 우리가 배운 파이썬은 "위에서 아래로 한 줄씩" 실행하기만 했어요. 오늘부터는 컴퓨터에게 <strong>판단하는 법</strong>을 가르칩니다. 드디어 프로그램이 "똑똑해지는" 순간이에요!</p>
+<h2 id="_2">🎯 이 장의 학습 목표<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>이 장을 마치면 여러분은:</p>
+<ul>
+<li>✅ <code>if</code>가 '만약 ~라면'이라는 뜻임을 이해할 수 있습니다</li>
+<li>✅ 조건식의 결과가 <code>True</code> 또는 <code>False</code>로 나온다는 걸 확인할 수 있습니다</li>
+<li>✅ 간단한 판단 프로그램을 직접 작성할 수 있습니다</li>
+</ul>
+<p>⏰ <strong>예상 학습 시간</strong>: 약 20분</p>
+<h2 id="_3">🔑 미리 확인해요<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>이전 장에서 배운 내용이 오늘 모두 쓰입니다. 살짝만 떠올려볼게요.</p>
+<table>
+<thead>
+<tr>
+<th>기호</th>
+<th>의미</th>
+<th>결과 예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>같은가?</td>
+<td><code>3 == 3</code> → <code>True</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>크거나 같은가?</td>
+<td><code>80 &gt;= 60</code> → <code>True</code></td>
+</tr>
+<tr>
+<td><code>True</code>/<code>False</code></td>
+<td>참/거짓</td>
+<td>비교식의 답</td>
+</tr>
+</tbody>
+</table>
+<p>비교식의 <strong>답은 항상 <code>True</code> 아니면 <code>False</code></strong> 라는 것, 기억해두세요. 오늘의 주인공이에요.</p>
+<hr />
+<h2 id="_4">📚 핵심 개념 (하나씩 차근차근)<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="if_1">개념: <code>if</code>는 '만약 ~라면'<a class="headerlink" href="#if_1" title="Permanent link">&para;</a></h3>
+<p><strong>일상 비유로 시작해요.</strong></p>
+<p>친구와 이런 약속을 했다고 해봐요.</p>
+<blockquote>
+<p>"내일 <strong>만약 비가 오면</strong>, 도서관에서 만나자."</p>
+</blockquote>
+<p>비가 오는지 <strong>확인</strong>한 다음, 비가 올 때만 도서관으로 가요. 비가 안 오면? 그 약속은 실행되지 않아요.</p>
+<p><code>if</code>문이 딱 이거예요. 파이썬에게 "<strong>만약 이 조건이 참이면</strong>, 아래 내용을 실행해"라고 시키는 명령이에요.</p>
+<p><strong>파이썬에서는 이렇게 써요.</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">score</span> <span class="o">=</span> <span class="mi">85</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;통과!&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>이 코드를 사람 말로 읽으면:</p>
+<blockquote>
+<p>"만약(<code>if</code>) 점수가 60점 이상이면(<code>score &gt;= 60</code>) : 그 아래에 들여쓴 내용을 실행해 → <code>통과!</code>를 출력해"</p>
+</blockquote>
+<p>결과는? <code>score</code>가 85라서 <code>score &gt;= 60</code>이 <code>True</code>니까 → <strong>통과!</strong> 가 출력됩니다.</p>
+<h3 id="if_2"><code>if</code>문의 네 가지 약속<a class="headerlink" href="#if_2" title="Permanent link">&para;</a></h3>
+<p><code>if</code>문은 모양이 정해져 있어요. 이 네 가지만 지키면 돼요.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;통과!&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>위치</th>
+<th>무엇</th>
+<th>빼먹으면?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① <code>if</code></td>
+<td>'만약'이라는 키워드</td>
+<td>문법 오류</td>
+</tr>
+<tr>
+<td>② <code>score &gt;= 60</code></td>
+<td>조건식 (<code>True</code>/<code>False</code>가 나오는 식)</td>
+<td>판단 불가</td>
+</tr>
+<tr>
+<td>③ <code>:</code> (콜론)</td>
+<td>"자, 여기서부터 실행할 거야"라는 신호</td>
+<td><code>SyntaxError</code></td>
+</tr>
+<tr>
+<td>④ 들여쓰기 (보통 스페이스 4칸)</td>
+<td>조건이 참일 때 실행할 블록 표시</td>
+<td><code>IndentationError</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>쉽게 말하면</strong>: <code>if 조건:</code> 다음 줄은 <strong>반드시 한 칸 안쪽으로 들여써야</strong> 해요. 들여쓰기가 곧 "이건 <code>if</code>에 속한 내용이야"라는 표시예요.</p>
+<div class="mermaid">flowchart TD
+    A[시작] --&gt; B{"조건이 True?"}
+    B --&gt;|예| C[들여쓴 코드 실행]
+    B --&gt;|아니오| D[건너뛰기]
+    C --&gt; E[다음 코드로]
+    D --&gt; E</div>
+<p>조건이 <code>True</code>면 들여쓴 줄을 실행하고, <code>False</code>면 그냥 뛰어넘어요. 간단하죠?</p>
+<blockquote>
+<p>🔍 <strong>체크포인트</strong>: <code>if</code> 뒤에 반드시 붙어야 하는 기호 두 가지는 무엇일까요? (힌트: 하나는 줄 끝에, 하나는 다음 줄에)</p>
+</blockquote>
+<details><summary>답 확인하기</summary>
+
+줄 끝에는 **콜론(`:`)**, 다음 줄 맨 앞에는 **들여쓰기(스페이스 4칸)**. 이 둘은 세트예요!
+
+</details>
+
+<h3 id="true-false">조건식의 정체: <code>True</code> 아니면 <code>False</code><a class="headerlink" href="#true-false" title="Permanent link">&para;</a></h3>
+<p><code>if</code> 뒤에 오는 조건식이 하는 일은 딱 하나예요. <strong><code>True</code>나 <code>False</code>로 답을 내는 것.</strong></p>
+<p>확인해볼까요?</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">print</span><span class="p">(</span><span class="mi">85</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">)</span>   <span class="c1"># True</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="mi">30</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">)</span>   <span class="c1"># False</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;사과&quot;</span> <span class="o">==</span> <span class="s2">&quot;사과&quot;</span><span class="p">)</span>   <span class="c1"># True</span>
+</span></code></pre></div>
+<p>즉, <code>if</code>문은 이렇게 동작한다고 보면 돼요:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">if</span> <span class="kc">True</span><span class="p">:</span>    <span class="c1"># 항상 실행됨</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;나는 실행돼요&quot;</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">if</span> <span class="kc">False</span><span class="p">:</span>   <span class="c1"># 절대 실행 안 됨</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;나는 실행 안 돼요&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>쉽게 말하면</strong>: <code>if</code> 뒤의 조건식은 계산되어 <code>True</code>나 <code>False</code>로 바뀌고, <code>True</code>일 때만 아랫줄이 실행돼요.</p>
+<blockquote>
+<p>🔍 <strong>체크포인트</strong>: <code>if 10 &gt; 5:</code> 다음 줄의 <code>print</code>는 실행될까요, 안 될까요?</p>
+</blockquote>
+<details><summary>답 확인하기</summary>
+
+`10 > 5`는 `True`니까 **실행돼요**. 조건식이 참일 때만 아랫줄이 실행된다는 걸 기억하세요!
+
+</details>
+
+<hr />
+<h2 id="_5">🔧 직접 해봐요<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h3 id="1">실습 1: 점수 판정 프로그램<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p><strong>따라하기</strong>:</p>
+<ol>
+<li>파이썬 파일을 새로 만들고 아래 코드를 그대로 입력하세요.</li>
+</ol>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">score</span> <span class="o">=</span> <span class="mi">75</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;통과입니다!&quot;</span><span class="p">)</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;프로그램 끝&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<blockquote>
+<p>✅ 확인: 실행하면 <code>통과입니다!</code> 와 <code>프로그램 끝</code> 두 줄이 보여야 해요.
+❓ <code>IndentationError</code>가 났나요? → <code>print("통과입니다!")</code> 앞에 <strong>스페이스 4칸</strong>이 제대로 들어갔는지 확인하세요. Tab 키 한 번도 괜찮지만, 한 파일 안에서는 섞어 쓰지 마세요.
+❓ <code>SyntaxError: invalid syntax</code>가 났나요? → <code>if score &gt;= 60</code> 끝에 <strong>콜론(<code>:</code>)</strong>을 빠뜨렸을 가능성이 커요.</p>
+</blockquote>
+<ol>
+<li>이제 <code>score = 75</code>를 <code>score = 45</code>로 바꾸고 다시 실행하세요.</li>
+</ol>
+<blockquote>
+<p>✅ 확인: 이번엔 <code>프로그램 끝</code>만 나와야 해요. <code>통과입니다!</code>는 사라졌죠? 조건이 <code>False</code>라서 건너뛴 거예요.</p>
+</blockquote>
+<p>🎉 잘 되셨나요? 여러분은 방금 컴퓨터에게 <strong>판단</strong>을 시킨 거예요!</p>
+<h3 id="2">실습 2: 내가 만드는 작은 판정기<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>아래 빈칸을 채워서, <strong>배터리가 20 이하일 때만</strong> "충전이 필요해요!"를 출력하게 만들어보세요.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">battery</span> <span class="o">=</span> <span class="mi">15</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">if</span> <span class="n">battery</span> <span class="n">______</span> <span class="p">:</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;충전이 필요해요!&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<details><summary>정답 보기</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">battery</span> <span class="o">=</span> <span class="mi">15</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">if</span> <span class="n">battery</span> <span class="o">&lt;=</span> <span class="mi">20</span><span class="p">:</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;충전이 필요해요!&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+
+`<=`는 "작거나 같다"예요. `battery`에 5, 20, 50을 각각 넣어보며 결과가 어떻게 달라지는지 확인해보세요. 20일 때도 출력되나요? (네, `<=`니까 같은 값도 포함!)
+
+</details>
+
+<hr />
+<h2 id="_6">❓ 자주 묻는 질문 &amp; 막혔을 때<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<details><summary>Q. <code>IndentationError: expected an indented block</code>이 떠요</summary>
+
+`if 조건:` 다음 줄에 **들여쓰기 된 코드가 없을 때** 나타나는 오류예요. 콜론을 찍었으면 반드시 다음 줄에 스페이스 4칸을 넣고 실행할 내용을 써야 해요.
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># ❌ 잘못된 예</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;통과!&quot;</span><span class="p">)</span>   <span class="c1"># 들여쓰기 없음!</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># ✅ 올바른 예</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;통과!&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+
+</details>
+
+<details><summary>Q. <code>=</code> 하나만 쓰면 왜 안 되나요?</summary>
+
+`=` 하나는 **"값을 넣어라"** (대입), `==` 두 개는 **"같은가?"** (비교)예요. 완전히 달라요!
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">score</span> <span class="o">=</span> <span class="mi">60</span>       <span class="c1"># 대입: score에 60을 넣어라</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">score</span> <span class="o">==</span> <span class="mi">60</span>      <span class="c1"># 비교: score가 60과 같은가? (True/False)</span>
+</span></code></pre></div>
+
+`if score = 60:`이라고 쓰면 `SyntaxError`가 나요. 조건식에는 반드시 `==`를 쓰세요.
+
+</details>
+
+<details><summary>Q. 조건이 여러 개일 때는 어떻게 하나요?</summary>
+
+오늘은 `if` 하나만 다뤘지만, 다음 장에서 `else`(아니면)와 `elif`(그게 아니고 만약)를 배워요. 조금만 기다려주세요!
+
+</details>
+
+<hr />
+<h2 id="_7">📌 이 장에서 배운 것 정리<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🏆 <strong>오늘의 성취</strong>: 여러분은 이제 컴퓨터에게 <strong>조건을 주고 판단시키는 법</strong>을 알게 되었어요! 프로그램이 상황에 따라 다르게 동작할 수 있게 된 거예요.</p>
+</blockquote>
+<ul>
+<li>✅ <code>if</code>는 "만약 ~라면"이라는 뜻</li>
+<li>✅ <code>if 조건식:</code> 형태로 쓰고, <strong>콜론(<code>:</code>)</strong> 과 <strong>들여쓰기(스페이스 4칸)</strong> 는 필수</li>
+<li>✅ 조건식의 결과는 항상 <code>True</code> 또는 <code>False</code>이고, <code>True</code>일 때만 들여쓴 블록이 실행됨</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>내가 한 일</th>
+<th>파이썬이 한 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>조건식을 써줬다</td>
+<td><code>True</code> / <code>False</code>로 계산했다</td>
+</tr>
+<tr>
+<td>들여쓰기로 블록을 표시했다</td>
+<td>조건이 참일 때만 그 블록을 실행했다</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_8">🤔 스스로 점검해봐요<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<div class="ef-quiz" data-quiz-id="q1">
+  <p class="ef-quiz-question">다음 코드가 실행되면 무엇이 출력될까요? <br><code>age = 17<br>if age >= 18:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("성인")<br>print("끝")</code></p>
+  <div class="ef-quiz-options">
+    <label class="ef-quiz-option" data-correct="true">
+      <input type="radio" name="q1"> <span>끝</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q1"> <span>성인 / 끝</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q1"> <span>성인</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q1"> <span>아무것도 출력되지 않음</span>
+    </label>
+  </div>
+  <div class="ef-quiz-feedback" data-correct="맞아요! age가 17이라 age >= 18은 False. 그래서 '성인'은 건너뛰고, 들여쓰기되지 않은 print('끝')만 실행돼요." data-wrong="조건식 age >= 18이 False일 때 '성인'은 출력되지 않아요. 하지만 print('끝')은 if문 바깥에 있어서 항상 실행된답니다."></div>
+</div>
+
+<div class="ef-quiz" data-quiz-id="q2">
+  <p class="ef-quiz-question">다음 중 <code>if</code>문에서 <strong>반드시</strong> 필요한 요소가 아닌 것은?</p>
+  <div class="ef-quiz-options">
+    <label class="ef-quiz-option" data-correct="true">
+      <input type="radio" name="q2"> <span>조건식을 감싸는 괄호 ( )</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q2"> <span>줄 끝의 콜론 :</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q2"> <span>다음 줄의 들여쓰기</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q2"> <span>if 키워드</span>
+    </label>
+  </div>
+  <div class="ef-quiz-feedback" data-correct="정답! 파이썬은 다른 언어와 달리 조건식을 괄호로 감쌀 필요가 없어요. if score >= 60: 처럼 바로 쓰면 됩니다." data-wrong="다시 생각해봐요. 콜론, 들여쓰기, if 키워드는 모두 필수예요. 파이썬은 조건식에 괄호를 '강제'하지 않는답니다."></div>
+</div>
+
+<div class="ef-quiz" data-quiz-id="q3">
+  <p class="ef-quiz-question"><code>if "사과" == "바나나":</code> 다음 줄에 들여쓴 <code>print("같아요")</code>가 있다면 어떻게 될까요?</p>
+  <div class="ef-quiz-options">
+    <label class="ef-quiz-option" data-correct="true">
+      <input type="radio" name="q3"> <span>실행되지 않는다 (조건식이 False이므로)</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q3"> <span>"같아요"가 출력된다</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q3"> <span>오류가 발생한다</span>
+    </label>
+    <label class="ef-quiz-option">
+      <input type="radio" name="q3"> <span>"사과"와 "바나나"가 출력된다</span>
+    </label>
+  </div>
+  <div class="ef-quiz-feedback" data-correct="정확해요! '사과' == '바나나'는 False니까, 들여쓴 print는 건너뛰어요. if는 조건이 True일 때만 실행한다는 걸 잘 이해하고 있네요." data-wrong="조건식 '사과' == '바나나'를 계산해보세요. 두 문자열이 같나요? 아니죠. 그럼 결과는 False, 실행되지 않아요."></div>
+</div>
+
+<p><strong>서술형 문제</strong>: <code>temperature</code>라는 변수에 오늘 기온을 저장하고, <strong>기온이 30도 이상일 때만</strong> "더워요, 물 많이 드세요!"를 출력하는 코드를 작성해보세요.</p>
+<details><summary>예시 답안 보기</summary>
+
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">temperature</span> <span class="o">=</span> <span class="mi">32</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">if</span> <span class="n">temperature</span> <span class="o">&gt;=</span> <span class="mi">30</span><span class="p">:</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;더워요, 물 많이 드세요!&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+
+`temperature`에 25를 넣어보면 아무것도 출력되지 않아요. 조건이 `False`니까요. 잘 해냈다면 정말 훌륭해요! 👏
+
+</details>
+
+<hr />
+<h2 id="_9">🚀 다음 장 미리보기<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>오늘은 "조건이 참이면 실행"까지만 배웠어요. 그런데 현실에선 이런 경우가 더 많아요.</p>
+<blockquote>
+<p>"60점 <strong>이상이면</strong> 통과, <strong>아니면</strong> 재시험"</p>
+</blockquote>
+<p>'아니면'을 파이썬으로 어떻게 표현할까요? 다음 장에서는 <strong><code>else</code></strong> (아니면)를 배워서, 조건을 두 갈래로 완전히 나누는 법을 익힙니다. 오늘 배운 <code>if</code>에 한 줄만 더하면 돼요. 기대해주세요! 🎈</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../chapter21/" class="md-footer__link md-footer__link--prev" aria-label="이전: 🎉 3단계 클리어! 오류 메시지 읽기 총정리">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                🎉 3단계 클리어! 오류 메시지 읽기 총정리
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chapter23/" class="md-footer__link md-footer__link--next" aria-label="다음: `if / elif / else`는 한 가족이에요">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                `if / elif / else`는 한 가족이에요
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 교사송석리 | <a href='https://eduflow-greatsong.fly.dev/'>EduFlow</a>로 제작
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.footer", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/title-link.js"></script>
+      
+        <script src="../javascripts/mermaid-config.js"></script>
+      
+        <script src="../javascripts/scroll-progress.js"></script>
+      
+        <script src="../javascripts/eduflow-nav.js"></script>
+      
+        <script src="../javascripts/lightbox.js"></script>
+      
+        <script src="../javascripts/quiz-engine.js"></script>
+      
+    
+  </body>
+</html>
